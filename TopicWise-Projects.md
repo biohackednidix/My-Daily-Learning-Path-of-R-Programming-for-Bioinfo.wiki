@@ -258,3 +258,5 @@ This syllabus outlines a comprehensive, project-driven course designed to progre
 ---
 
 This detailed, project-driven syllabus provides a structured yet flexible pathway for bioinformatics students to progressively master R, integrating concepts with practical, relevant applications week by week. The emphasis on reproducible outputs from early assignments culminates in a strong final project, preparing them for real-world research.
+
+https://g.co/gemini/share/0d3df7f3a638
