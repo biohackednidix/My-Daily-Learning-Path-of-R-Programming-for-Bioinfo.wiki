@@ -7,8 +7,7 @@ Daily R programming exercises and projects for bioinformatics, following a perso
 
 ## R Programming for Bioinformatics: From Beginner to Advanced
 
-**Course Code:** BIOINF 5XX (e.g., BIOINF 501)
-**Credits:** 3-4
+
 **Prerequisites:** Basic understanding of molecular biology and genetics. No prior programming experience is required, but a strong analytical aptitude is beneficial.
 
 ### Course Description:
