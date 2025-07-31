@@ -224,3 +224,9 @@ This is our critical first practical step. Follow along carefully!
     -   Navigate to your `BIOINFO_R01_Course` folder on your computer.
 
     -   Double-click the `.Rproj` file within that folder. RStudio should open directly to your project, with the working directory correctly set. This is the magic of R Projects!
+
+
+References & Resources:
+
+Website: RStudio Education - Get Started: https://posit.co/resources/rstudio-education/ (Specifically look for "R & RStudio for Beginners" resources).
+Book: Hadley Wickham & Garrett Grolemund, "R for Data Science" (Online Free): https://r4ds.had.co.nz/ - Chapter 1 (Introduction) and Chapter 2 (Workflow: basics).
