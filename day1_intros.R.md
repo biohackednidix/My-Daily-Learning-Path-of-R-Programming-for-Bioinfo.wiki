@@ -4,7 +4,7 @@ Day 1: Welcome to R & RStudio – Your Bioinformatics Launchpad!
 
 Today, we're laying the foundation. We'll get **R** and **RStudio** installed, take a tour of the development environment, and write our very first lines of code. More importantly, we'll understand *why* R is the go-to language for so much of modern bioinformatics.
 
-### **Lecture Focus: Why R & Setting Up Your Workspace**
+### ** Focus: Why R & Setting Up Your Workspace**
 
 #### **1. Why R for Bioinformatics?**
 
