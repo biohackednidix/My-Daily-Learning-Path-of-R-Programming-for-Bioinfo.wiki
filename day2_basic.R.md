@@ -115,7 +115,7 @@ cpm <- (500 / num_reads) * scaling_factor # Calculate Counts Per Million for a g
 
     ```
 
-#### **2. Getting Help and Resources (Approx. 30 min)**
+#### **2. Getting Help and Resources **
 
 This is perhaps the most crucial skill you'll develop. You won't memorize every function, but you **must** know how to find information.
 
@@ -179,7 +179,7 @@ This is perhaps the most crucial skill you'll develop. You won't memorize every 
 
 -   **Break Down Problems:** If something isn't working, simplify it. Test small pieces of code.
 
-### **Practical Lab/Self-Study: First Script & Help (Approx. 3-4 hours)**
+### **Practical Lab/Self-Study: First Script & Help **
 
 Let's consolidate today's lecture with some hands-on practice. Continue working in your `day1_intro.R` script within your `BIOINFO_R01_Course` R Project.
 
