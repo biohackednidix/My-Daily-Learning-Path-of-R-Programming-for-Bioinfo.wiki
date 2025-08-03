@@ -2,5 +2,5 @@
 https://datacarpentry.github.io/genomics-r-intro/aio.html
 2. Modern Statistics for Modern Biology
 https://www.huber.embl.de/msmb/                                                                           
-3.want to master data visulization?
+3.Want to master data visulization?
 https://ggplot2-book.org/
