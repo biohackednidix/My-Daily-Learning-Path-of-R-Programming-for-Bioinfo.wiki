@@ -5,7 +5,7 @@
 
 Today, we'll solidify our understanding of R's core building blocks: how to write basic code, assign values, and understand the fundamental data types. Critically, we'll also focus on the most important skill for any programmer: **how to get help and troubleshoot problems independently**.
 
-### **Lecture Focus: Basic R Syntax & Getting Help**
+### **Focus: Basic R Syntax & Getting Help**
 
 #### **1. Basic R Syntax and Concepts**
 
