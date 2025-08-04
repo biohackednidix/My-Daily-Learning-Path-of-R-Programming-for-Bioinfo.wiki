@@ -268,3 +268,21 @@ print(disease_severity_factor)
         -   **`F1`** to get help on functions (`?c`, `?factor`, `?log2`).
 
         -   **`Ctrl + L` / `Cmd + L`** to clear your console.
+
+-   **Refrences:R for Data Science:**
+
+    -   **Chapter 2: Workflow: basics** (Revisit RStudio, variables, basic functions)
+
+    -   **Chapter 4: Workflow: scripts** (More on basic syntax, comments)
+
+    -   **Chapter 7: Tibbles** (Introduction to tibbles, which build on vectors/data frames) - *While tibbles are covered later, the fundamental concept of columns being vectors is here.*
+
+    -   *Directly on base R vectors and factors, R4DS often dives into them within the context of tibbles/data frames. For a very pure base R view:*
+
+        -   **Base R Cheat Sheet:** Focus on the "Data types" and "Vectors" sections.
+
+-   **The Carpentries R for Genomics:**
+
+    -   **"Introduction to R and RStudio"** lesson (Covers vectors, basic operations).
+
+    -   **"Data Structures"** lesson (Specifically addresses vectors and factors).
