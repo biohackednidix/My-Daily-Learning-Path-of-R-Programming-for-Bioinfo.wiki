@@ -1,3 +1,4 @@
+
 ## Day 5: R Data Structures – The Building Blocks of Bioinformatics Data
 
 ### Today's Goal: Understand and work with Lists and Data Frames – the heterogeneous and tabular workhorses of R.
@@ -231,6 +232,18 @@ Create a new R script in your `BIOINFO_R01_Course` project, named `module2_lists
 
         -   A **single logical value** indicating if quality control passed for the entire experiment.
 
+2.  **Accessing Elements Challenges:**
+
+    -   Extract the `protein intensities matrix` using `[[ ]]` by name. Store it in a variable `protein_intensity_matrix`.
+
+    -   Extract the `protein molecular weights` vector using `$` and store it in `protein_weights_vec`.
+
+    -   Extract a *list containing only* the `sample_metadata` data frame using `[]` by name. Store it in `sample_meta_list_subset`. What is its `class()`?
+
+    -   Access the second protein ID from your `identified_protein_ids` vector *directly from within the list* using nested `[[ ]]`.
+
+    -   Extract the `passed_qc` logical value.
+
 ```{r}
 # Step 1: Define components
 # Create the individual components of the list
@@ -266,22 +279,37 @@ proteomics_analysis_output <- list(
 
 # Print the list to verify its contents
 print(proteomics_analysis_output)
-```
 
-**Accessing Elements Challenges:**
 
--   Extract the `protein intensities matrix` using `[[ ]]` by name. Store it in a variable `protein_intensity_matrix`.
+###Q.2 Accessing Elements Challenges####
 
--   Extract the `protein molecular weights` vector using `$` and store it in `protein_weights_vec`.
 
--   Extract a *list containing only* the `sample_metadata` data frame using `[]` by name. Store it in `sample_meta_list_subset`. What is its `class()`?
 
--   Access the second protein ID from your `identified_protein_ids` vector *directly from within the list* using nested `[[ ]]`.
+# 1. Extract the protein intensities matrix using [[ ]] by name
+protein_intesity_matrix <- proteomics_analysis_output[["intensities"]]
+print(class(protein_intesity_matrix))
+# 2. Extract the protein molecular weights vector using $
+protein_molecular_weights <- proteomics_analysis_output$molecular_weights
+print(protein_molecular_weights)
+print(class(protein_molecular_weights))
 
--   Extract the `passed_qc` logical value.
+# 3. Extract a list containing only the sample_metadata data frame using [] by name
+sample_metadata_list_df <- proteomics_analysis_output["metadata"]
+print(sample_metadata_list_df)
+print(class(sample_metadata_list_df))
 
-```{r}
+# 4. Access the second protein ID from the vector within the list
+second_protein_id <- proteomics_analysis_output[["protein_ids"]][2]
+print(second_protein_id)
+#alternative using $ for clarity
+second_protein_ID <- proteomics_analysis_output$protein_ids[[2]]
+print(second_protein_ID)
+print(class(second_protein_ID))
 
+# 5. Extract the passed_qc logical value
+passed_qc_lgl <-proteomics_analysis_output$qc_status
+print(passed_qc_lgl)
+class(passed_qc_lgl)
 ```
 
 **Data Frames / Tibbles Practice:**
@@ -303,6 +331,25 @@ print(proteomics_analysis_output)
     -   Create a `data.frame` called `gene_annotations_df` from these vectors.
 
 ```{r}
+# Create individual vectors
+gene_id <-  c("ENSG001", "ENSG002", "ENSG003", "ENSG004", "ENSG005")
+gene_symbol <- c("BRCA1", "TP53", "EGFR", "KRAS", "MYC")
+chromosome <- c("chr17", "chr17", "chr7", "chr12", "chr8")
+start_pos <- c(43044295, 7668402, 55019000, 25357285, 128747683)
+end_pos <- c(43125482, 7687550, 55227700, 25368366, 128753683)
+is_oncogene <- c(FALSE, TRUE, TRUE, TRUE, TRUE)
+
+#create dataframe
+gene_annotations_df <- data.frame(
+  Gene_id=gene_id,
+  Gene_symbol=gene_symbol,
+  Chromosome=chromosome,
+  Start_Position=start_pos,
+  End_Position=end_pos,
+  Oncogene_found=is_oncogene,
+  nrow=5, ncol=5, byrow=TRUE
+)
+print(gene_annotations_df)
 
 ```
 
@@ -315,6 +362,15 @@ print(proteomics_analysis_output)
     -   Check its `dim()`, `nrow()`, `ncol()`, `colnames()`, `rownames()`.
 
 ```{r}
+str(gene_annotations_df)
+typeof(gene_symbol)
+typeof(chromosome)
+summary(gene_annotations_df)
+dim(gene_annotations_df)
+nrow(gene_annotations_df)
+ncol(gene_annotations_df)
+rownames(gene_annotations_df)
+colnames(gene_annotations_df)
 
 ```
 
@@ -327,5 +383,19 @@ print(proteomics_analysis_output)
     -   Print `gene_annotations_tbl` and compare its output to `gene_annotations_df`. Notice the column types shown by tibble.
 
 ```{r}
-
+library(tibble)
+gene_annotations_tbl <- as.tibble(gene_annotations_df)
+print(gene_annotations_tbl)
 ```
+
+### **Refrences**
+
+-   **R for Data Science:**
+
+    -   **Chapter 7: Tibbles** (Comprehensive coverage of tibbles, which are enhanced data frames).
+
+    -   **Chapter 20: Vectors** (Explains different types of vectors, including lists as "list-columns").
+
+-   **The Carpentries R for Genomics:**
+
+    -   **"Data Structures"** lesson (Dedicated sections on lists and data frames).
