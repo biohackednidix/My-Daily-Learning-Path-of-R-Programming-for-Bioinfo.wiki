@@ -1,3 +1,4 @@
+
 ### Today's Goal: Become an expert at Subsetting and Indexing – critical skills for isolating specific data points in any structure.
 
 Today is a very important day! We've learned about all the core R data structures: atomic vectors, factors, matrices, lists, and data frames/tibbles. Now, we're going to learn how to precisely access, filter, and extract *exactly* the data you need from any R object using **subsetting and indexing**. This skill is absolutely paramount in bioinformatics for cleaning, exploring, and preparing your data for analysis.
@@ -254,7 +255,214 @@ print(drugA_or_high_response)
 
     -   A base R function that can make simple subsetting slightly more readable.
 
+    -   While useful for simple cases, for more complex data manipulation, we will later use the `dplyr` package (part of `tidyverse`), which offers more powerful and consistent functions like `filter()` and `select()`.
+
 ```{r}
-# Same 
+
+#Example 1: Same as patient_clinical_data_df[patient_clinical_data_df$Gender == "Female", ]
+
+female_patients_subset_func <- subset(patient_clinical_data_df, Gender =="Female")
+print(female_patients_subset_func)
+
+# Example 2: Select only PatientID and Response for female patients
+female_patients_selected_cols <- subset(patient_clinical_data_df, Gender == "Female", select = c(PatientID, Response))
+print(female_patients_selected_cols)
+
+#Gender == "Female": This is the subset argument
+#select = c(PatientID, Response): This is the select argument
+#The subset() function will drop all other columns.
+```
+
+#### **4. Subsetting Lists (Review and Deepen )**
+
+We touched on this on Day 5, but it's essential to solidify the `[[ ]]` vs. `[]` distinction as it's a common point of confusion.
+
+-   **Recall:** Lists are heterogeneous and can hold *any* R object.
+
+-   **`[[ ]]` (Double Brackets): Extract the *content* of a single list element.**
+
+    -   Returns the object *itself*, not a list.
+
+    -   Access by numeric index: `my_list[[1]]`
+
+    -   Access by name: `my_list[["element_name"]]`
+
+-   **`$` (Dollar Sign): Shortcut for `[[ ]]` when using names.**
+
+    -   `my_list$element_name`
+
+-   **`[]` (Single Brackets): Extract a *sub-list*.**
+
+    -   Returns a *list*, even if you only select one element.
+
+    -   Access by numeric index: `my_list[1]`
+
+    -   Access by name: `my_list["element_name"]`
+
+```{r}
+deseq_result_summary <- list(
+  gene_pvalues =c(0.001, 0.05, 0.1, 0.0005),
+  significant_genes =c("BRCA1", "TP53"),
+  sample_metadata = data.frame(sample =c("S!", "S2"), Group =c("Treated", "Control"), num_significant_genes =2)
+)
+
+#extract the vector of p-values
+p_values_vec <- deseq_result_summary[["gene_pvalues"]]
+print(p_values_vec)
+class(p_values_vec)
+
+#use of $ sign
+sig_genes <- deseq_result_summary$significant_genes
+print(sig_genes)
+class(sig_genes)
+
+#Single Brackets returns a LIST containing the gene_pvalues element
+p_values_list <- deseq_result_summary["gene_pvalues"]
+print(p_values_list)
+class(p_values_list)
+
+# select multiple elements to get a sub-list
+selected_element_list <- deseq_result_summary[c("significant_genes", "sample_metadata")]
+print(selected_element_list)
+class(selected_element_list)
+
+```
+
+**Nested Subsetting (Combining `$` and `[ ]` or `[[ ]]`):**
+
+-   You can chain subsetting operations to dive into elements within elements (e.g., getting a column from a data frame that is *inside* a list).
+
+```{r}
+# Get the 'Group' column from the 'sample_metadata' data frame which is inside the list
+
+sample_groups <- deseq_result_summary$sample_metadata$Group
+print(sample_groups)
+class(sample_groups)
+# In R latest version, the default for data.frame(stringsAsFactors = FALSE) prevents automatic conversion of character strings to factors.
+# To create factors, use as.factor() or set stringsAsFactors = TRUE.
+
+# To manually convert it to a factor:
+sample_groups_factor <- as.factor(sample_groups)
+print(sample_groups_factor)
+class(sample_groups_factor)
+```
+
+### **Practice Mode ON**
+
+This topic is crucial. Create a new R script in your `BIOINFO_R01_Course` project, named `module2_subsetting_mastery.R`. Be very diligent with each task.
+
+**Vector Subsetting Practice:**
+
+-   Re-create `gene_expression` with names (as in lecture example):
+
+```{r}
+
+```
+
+**Numeric Indexing:**
+
+-   Select the 4th gene expression value.
+
+-   Select the 1st, 2nd, and 5th gene expression values.
+
+-   Exclude the 3rd and 6th gene expression values.
+
+```{r}
+
+```
+
+**Character Indexing:**
+
+-   Select the expression values for "TP53" and "JUN".
+
+```{r}
+
+```
+
+**Logical Indexing (Apply filters):**
+
+-   Select all genes with expression values greater than 100.
+
+-   Select all genes with expression values less than 90.
+
+-   Select all genes with expression values between 100 and 160 (inclusive).
+
+-   Select all genes that are *not* "BRCA1" or "MYC". (Hint: use `%in%` operator and `!`).
+
+```{r}
+
+```
+
+2.  **Data Frame/Tibble Subsetting Practice:**
+
+-   Re-create `patient_clinical_data_df` from the lecture (or convert to tibble if you prefer for better printing).
+
+<!-- -->
+
+-   **Numeric Indexing:**
+
+    -   Select the entire row for the 5th patient.
+
+    -   Select the `PatientID`, `Gender`, and `Response` columns for all patients.
+
+    -   Select the `Age` and `Treatment` for patients 1, 3, and 7.
+
+    -   Exclude the 2nd, 4th, and 6th patients from the data frame.
+
+-   **Character Indexing:**
+
+    -   Select only the `Treatment` column (resulting in a data frame).
+
+    -   Select the `PatientID` and `Response` columns.
+
+-   **`$` Operator:**
+
+    -   Extract the `Age` column as a vector.
+
+    -   Extract the `Treatment` column as a vector.
+
+-   **Logical Indexing (Crucial filtering exercises!):**
+
+    -   Filter the data frame to include only **Male** patients.
+
+    -   Filter to include patients who received **"Placebo" AND have an Age less than 60**.
+
+    -   Filter to include patients whose `Response` is greater than 9.0 OR whose `Gender` is "Female".
+
+    -   Filter to include patients who received "DrugA" or "DrugB", and then select only their `PatientID` and `Response` columns. (This combines row and column selection).
+
+    -   Identify patients whose `PatientID` is *not* "P001" and whose `Age` is greater than 40.
+
+```{r}
+
+```
+
+3.  **List Subsetting Practice (Reinforce `[[ ]]` vs. `[]` vs. `$`):**
+
+-   Use the `proteomics_analysis_output` list you created on Day 5:
+
+<!-- -->
+
+-   **Using `[[ ]]`:**
+
+    -   Extract the `sample_metadata` data frame.
+
+    -   Extract the `identified_protein_ids` vector.
+
+-   **Using `$`:**
+
+    -   Extract the `passed_qc` logical value.
+
+-   **Using `[]`:**
+
+    -   Extract a sub-list containing only the `protein_intensity_matrix`. What is the `class()` of the result?
+
+    -   Extract a sub-list containing the `protein_molecular_weights` and `identified_protein_ids`. What is the `class()` of this result?
+
+-   **Nested Subsetting:**
+
+    -   From the `proteomics_analysis_output` list, get the `DiseaseState` column from the `sample_metadata` data frame.
+
+```{r}
 
 ```
