@@ -4,10 +4,6 @@ This redesigned and well-developed syllabus outlines a comprehensive journey thr
 
 ---
 
-## Course Information
-
-* **Course Code:** BIOINFO-R01
-* **Duration:** 24 Weeks (approx. 2-3 hours lecture + 3-4 hours lab/self-study per week)
 * **Prerequisites:** Basic understanding of molecular biology and genetics. No prior programming experience is required, but a strong analytical aptitude is highly beneficial.
 
 ---
@@ -20,13 +16,13 @@ A core focus will be on leveraging the extensive capabilities of the **Bioconduc
 
 ---
 
-## Course Objectives
+## What We learn after completing this journey
 
-Upon successful completion of this course, students will be able to:
+Upon successful completion of this Journey, you will be able to:
 
 * **Master R Fundamentals:** Confidently write, debug, and execute R code, understanding core syntax, diverse data types, essential data structures, and control flow.
 * **Perform Expert Data Wrangling:** Efficiently import, clean, transform, and manage diverse biological data formats, including large datasets, using the `tidyverse` ecosystem and `data.table`.
-* **Apply Statistical Rigor:** Select, implement, and interpret a wide range of statistical tests, modeling techniques, and multiple testing corrections pertinent to bioinformatics questions.
+* **Apply Statistical Rigor:** Select, implement, and interpret a wide range of statistical tests, modeling techniques, and multiple testing corrections epertinent to bioinformatics questions.
 * **Create Publication-Quality Visualizations:** Design and generate insightful, customizable, and reproducible plots for exploratory data analysis, hypothesis testing, and scientific communication using `ggplot2` and other specialized visualization packages.
 * **Leverage Bioconductor Proficiently:** Navigate, install, and utilize key Bioconductor packages for specialized bioinformatics tasks across genomics, transcriptomics (bulk and single-cell), epigenomics, and proteomics, including core data structures and annotation resources.
 * **Develop Reproducible Research Workflows:** Implement industry best practices for reproducible science, including version control with Git/GitHub, dynamic reporting with RMarkdown/Quarto, and basic R package development.
@@ -44,15 +40,6 @@ Upon successful completion of this course, students will be able to:
 * **Bioconductor Packages:** `BiocManager`, `Biostrings`, `GenomicRanges`, `GenomicFeatures`, `SummarizedExperiment`, `DESeq2`, `edgeR`, `limma`, `Rsamtools`, `VariantAnnotation`, `Gviz`, `clusterProfiler`, `Seurat`, `MSnbase`, `MultiAssayExperiment`, `org.Hs.eg.db`, `TxDb.Hsapiens.UCSC.hg38.knownGene`, `EnhancedVolcano`, `ComplexHeatmap`.
 * **Git & GitHub:** For version control and collaborative coding.
 * **Web Browser:** For accessing online resources and documentation.
-
----
-
-## Assessment
-
-* **Weekly Coding Assignments/Problem Sets (40%):** Hands-on application of concepts, with increasing complexity. Includes mini-projects analyzing small biological datasets and challenges focused on debugging and optimization.
-* **Midterm Exam (20%):** A take-home or in-class exam covering R fundamentals, data wrangling, basic statistics, core Bioconductor concepts, and introductory visualization.
-* **Final Project (30%):** A comprehensive, independent bioinformatics data analysis project using R. Students will choose a biological question, acquire appropriate data, analyze it using learned techniques (including advanced methods), and present their findings in a fully reproducible Quarto/RMarkdown report and a brief presentation.
-* **Class Participation & Quizzes (10%):** Engagement in discussions, insightful questions, active participation in lab sessions, and short in-class quizzes to reinforce concepts.
 
 ---
 
