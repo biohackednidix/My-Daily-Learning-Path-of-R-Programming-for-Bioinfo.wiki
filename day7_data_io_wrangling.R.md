@@ -175,6 +175,16 @@ print(filtered_and_selected_data_piped)
 
 ```{r}
 
+female_patient_dpylr <- patient_clinical_data_df %>% filter(Gender =="Female" )
+print(female_patient_dpylr)
+
+# Multiple conditions (implicitly ANDed)
+old_male_patient <- patient_clinical_data_df %>% filter(Age >70 , Gender == "Female")
+print(old_male_patient)
+
+# OR condition
+drugA_or_old <- patient_clinical_data_df %>% filter(Treatment =="DrugA"  |Age <50 )
+print(drugA_or_old)
 ```
 
 **`2. select()`: Select columns by name.**
@@ -186,7 +196,18 @@ print(filtered_and_selected_data_piped)
 -   *Helper functions:* `starts_with()`, `ends_with()`, `contains()`, `matches()` (regex), `everything()`
 
 ```{r}
+#select specific columns
+specific_col <- patient_clinical_data_df %>% select(PatientID, Treatment, Response)
+print(specific_col)
 
+# Select all columns EXCEPT Gender
+no_gender_data <- patient_clinical_data_df %>% select(-Gender)
+print(no_gender_data)
+#negative sign help to exclude
+
+# Select columns whose names start with "T"
+t_col <- patient_clinical_data_df %>% select(starts_with("T"))
+print(t_col)
 ```
 
 **`3. mutate()`: Create new columns or modify existing ones.**
@@ -194,7 +215,13 @@ print(filtered_and_selected_data_piped)
 -   `data %>% mutate(new_col = expression, modified_col = new_expression)`
 
 ```{r}
+# Add a new column for Response per year of age
+patient_data_with_rate <- patient_clinical_data_df %>% mutate(ResponsePerYear = Response/Age)
+print(patient_data_with_rate)
 
+# Overwrite an existing column (e.g., convert Age to years from diagnosis)
+patient_data_modified_age <- patient_clinical_data_df %>% mutate(Age = Age - 5)
+print(patient_data_modified_age) # Hypothetically reducing age by 5 years
 ```
 
 **`4. arrange()`: Order rows by column values.**
@@ -204,6 +231,16 @@ print(filtered_and_selected_data_piped)
 -   `data %>% arrange(desc(column_to_sort_by))` for descending order.
 
 ```{r}
+# Sort patients by Age in ascending order (default)
+patient_by_age <- patient_clinical_data_df %>% arrange(Age)
+print(patient_tbl)
+
+# Sort patients by Response in descending order
+patient_by_response_desc <- patient_clinical_data_df %>% arrange(desc(Response))
+print(patient_by_response_desc)
+
+patient_by_id_desc <- patient_clinical_data_df %>% arrange(desc(PatientID))
+print(patient_by_id_desc)
 
 ```
 
@@ -214,6 +251,8 @@ print(filtered_and_selected_data_piped)
 -   `data %>% summarise(new_summary_col = function(column))`
 
 ```{r}
+patient_data <- patient_by_response_desc %>% summarise(AverageResponse = mean(Response))
+print(patient_data)
 
 ```
 
@@ -223,6 +262,19 @@ print(filtered_and_selected_data_piped)
 
 -   `data %>% group_by(grouping_column) %>% summarise(...)`
 
+```{r}
+#Ex 1
+patient_data_gr <- patient_clinical_data_df %>% group_by(Response) %>% summarise(AvgResponse=mean(Response))
+print(patient_data_gr)
+
+#Ex 2
+#Summary by Treatment Group:
+summary_by_Treatment <- patient_clinical_data_df %>% group_by(Treatment) %>% summarise(meanResponse = mean(Response), medianAge = median(Age), NumPatient = n())
+# n() is a dplyr helper to count rows in each group
+print(summary_by_Treatment)
+
+```
+
 ### **Practicing like nobody’s watching (but everyone is). 👀**
 
 Create a new R script in your `BIOINFO_R01_Course` project, named `module3_data_io_wrangling.R`.
@@ -231,35 +283,39 @@ Create a new R script in your `BIOINFO_R01_Course` project, named `module3_data_
 
 -   Make sure your RStudio Project is open.
 
--   If you don't have them, create a dummy `patient_data.csv` and `gene_expression.tsv` file in your project directory (you can manually create them with Notepad/TextEdit or copy from below).
+-   If you don't have them, create a dummy `patient_data.csv` and `gene_expression.tsv` file in your project directory (you can manually create them with Notepad/TextEdit .) Copy below data
 
     **`patient_data.csv` content:**
 
-```{r}
-PatientID,Age,Gender,Treatment,Response,DiseaseStage
-P001,45,Male,DrugA,8.2,I
-P002,62,Female,Placebo,5.1,II
-P003,38,Female,DrugA,9.5,I
-P004,55,Male,Placebo,6.0,III
-P005,71,Male,DrugA,7.8,II
-P006,29,Female,DrugB,10.1,I
-P007,48,Male,Placebo,5.5,III
-P008,65,Female,DrugA,8.8,II
-P009,33,Male,DrugB,7.2,I
-P010,58,Female,Placebo,6.7,III
-```
+| PatientID | Age | Gender | Treatment | Response | DiseaseStage |
+|-----------|-----|--------|-----------|----------|--------------|
+| P001      | 45  | Male   | DrugA     | 8.2      | I            |
+| P002      | 52  | Female | Placebo   | 5.1      | II           |
+| P003      | 38  | Female | DrugA     | 9.5      | I            |
+| P004      | 55  | Male   | Placebo   | 6        | III          |
+| P005      | 71  | Male   | DrugA     | 7.8      | II           |
+| P006      | 29  | Female | DrugA     | 10.1     | I            |
+| P007      | 48  | Male   | Placebo   | 5.5      | III          |
+| P008      | 65  | Female | DrugA     | 8.8      | II           |
+| P009      | 33  | Male   | DrugA     | 7.2      | I            |
+| P010      | 58  | Female | Placebo   | 6.7      | III          |
+|           |     |        |           |          |              |
+
+: **Patient_data.csv**
 
 `gene_expression.tsv` content (Tab-separated, so copy-paste might need adjustment if it loses tabs):
 
-```{r}
-GeneID	SampleA	SampleB	SampleC	SampleD
-BRCA1	120.5	130.2	115.8	125.0
-TP53	85.3	90.1	82.5	88.9
-MYC	210.1	205.7	212.3	208.5
-EGFR	45.7	48.1	43.5	46.9
-KRAS	150.0	155.2	148.0	152.5
-JUN	99.2	102.5	97.0	100.1
-```
+| GeneID | SampleA | SampleB | SampleC | SampleD |
+|--------|---------|---------|---------|---------|
+| BRCA1  | 120.5   | 130.2   | 115.8   | 125.0   |
+| TP53   | 85.3    | 90.1    | 82.5    | 88.9    |
+| MYC    | 210.1   | 205.7   | 212.3   | 208.5   |
+| EGFR   | 45.7    | 48.1    | 43.5    | 46.9    |
+| KRAS   | 150.0   | 155.2   | 148.0   | 152.5   |
+| JUN    | 99.2    | 102.5   | 97.0    | 100.1   |
+|        |         |         |         |         |
+
+: **Gene_Expression.tsv**
 
 **Pro-tip:** For TSV, sometimes it's easier to create in Excel/Google Sheets, put data in cells, then "Save As" tab-delimited text.
 
@@ -280,6 +336,24 @@ JUN	99.2	102.5	97.0	100.1
         -   Inspect it: `print(gene_expr_tbl)`, `str(gene_expr_tbl)`.
 
 ```{r}
+# Check your working directory to make sure you're in the right place
+getwd()
+list.files()
+
+# Load the tidyverse library for powerful data handling
+library(tidyverse)
+
+# Import the data using readr functions
+patient_tbl <- read.csv("patient_data.csv",header = TRUE, stringsAsFactors = TRUE)
+print(patient_tbl)
+str(patient_tbl)
+summary(patient_tbl)
+
+gene_expr_tbl <- read_tsv("gene_expression.tsv", )
+print(gene_expr_tbl)
+str(gene_expr_tbl)
+summary(gene_expr_tbl)
+
 
 ```
 
@@ -328,10 +402,93 @@ JUN	99.2	102.5	97.0	100.1
         -   Store the final result in `male_patient_analysis`.
 
 ```{r}
+#Filter
+#1
+old_patients <- patient_tbl %>% filter( Age > 50)
+print(old_patients)
+
+#2
+female_drugA <- patient_tbl %>% filter(Treatment == "DrugA")
+print(female_drugA)
+
+#3
+stage_I_II_III <- patient_tbl %>% filter(DiseaseStage == "I"| DiseaseStage == "III")
+print(stage_I_II_III)
+```
+
+```{r}
+#select
+#1
+id_age_response_tbl <- patient_tbl %>% select(PatientID, Age, Response)
+print(id_age_response_tbl)
+
+#2
+no_stage_treatment_tbl <- patient_tbl %>% select(-DiseaseStage,-Treatment)
+print(no_stage_treatment_tbl)
 
 ```
 
-3.  **Summarize and Group By (`patients_tbl`):**
+```{r}
+#Mutate
+#1
+patients_with_bmi <- patient_tbl %>% mutate(BMI = Response * 2 + Age / 10)
+print(patients_with_bmi)
+
+#2
+patients_with_high_response_flag <- patient_tbl %>% mutate(HighResponses =Response > 7.0 )
+print(patients_with_high_response_flag)
+
+#Arrange
+#1
+patients_sorted_age <- patient_tbl %>% arrange(Age)
+print(patients_sorted_age)
+
+#2 
+patients_sorted_response_desc <- patient_tbl %>% arrange(desc(Response))
+print(patients_sorted_response_desc)
+
+```
+
+```{r}
+#Chained Operation with Pipe %>% 
+# Make sure to have the tidyverse library loaded
+
+patient_id <- c("P001", "P002", "P003", "P004", "P005")
+age <- c(45, 62, 38, 55, 71)
+gender <- c("Male", "Female", "Female", "Male", "Male")
+treatment <- c("DrugA", "Placebo", "DrugA", "Placebo", "DrugA")
+response <- c(8.2, 5.1, 9.5, 6.0, 7.8)
+
+patient_clinical_data_df <- data.frame(
+  PatientID = patient_id,
+  Age = age,
+  Gender = gender,
+  Treatment = treatment,
+  Response = response
+)
+
+male_patient_analysis <- patient_clinical_data_df %>%
+  # Step 1: Filter for Male patients
+  filter(Gender == "Male") %>%
+  
+  # Step 2: Select specific columns (PatientID, Age, Response)
+  select(PatientID, Age, Response) %>%
+  
+  # Step 3: Mutate a new column AgeGroup with conditional logic
+  mutate(AgeGroup = case_when(
+    Age <= 40 ~ "Young",
+    Age > 40 & Age <= 60 ~ "Middle",
+    Age > 60 ~ "Old"
+  )) %>%
+  
+  # Step 4: Arrange the results by Response in descending order
+  arrange(desc(Response))
+
+# Print the final result
+print(male_patient_analysis)
+```
+
+2.  **Summarize and Group By (`patients_tbl`):**
 
 -   Calculate the `mean` `Age` for all patients.
 
@@ -340,7 +497,32 @@ JUN	99.2	102.5	97.0	100.1
 -   Calculate the `mean` `Response` and `mean` `Age` for each combination of `Gender` and `Treatment`. Store this in `gender_treatment_summary`.
 
 ```{r}
+#1
+mean_age_Patients <- patient_tbl %>% summarise(MeanAge = mean(Age))
+print(mean_age_Patients)
 
+#2
+treatment_summary <- patient_tbl %>% 
+  group_by(Treatment) %>% 
+  summarise(
+   MedianResponse =  median(Response),
+   NumPatients = n()
+  )
+#n() function is a helper that counts the number of rows
+#summarise() to perform the calculations within each group
+print(treatment_summary)
+
+#3
+#To get a summary for every unique combination of two or more columns, you pass all the grouping columns to group_by().
+gender_treatment_summary <- patient_tbl %>% 
+  group_by(Treatment, Gender) %>% 
+  summarise(
+    meanResponse = mean(Response),
+    meanAge = mean(Age)
+  )
+print(gender_treatment_summary)
+
+#To explicitly remove the grouping after summarising, you can add .groups = "drop".
 ```
 
 4.  **Exporting Data:**
@@ -352,7 +534,19 @@ JUN	99.2	102.5	97.0	100.1
 -   Verify that these files are created in your project directory by checking `list.files()`.
 
 ```{r}
+#base R function 
+write.csv(male_patient_analysis, "male_patient_analysis.csv",  row.names = FALSE, quote = FALSE)
 
+#alterntive with readr package - part of tidyverse-----recommended
+#write_csv(male_patient_analysis, "male_patient_analysis.csv")
+
+write.table(treatment_summary, "treatment_summary.tsv", sep = "\t", row.names = FALSE, quote = FALSE)
+  
+#alternative 
+#write_tsv(treatment_summary, "treatment_summary.tsv")
+
+#verify
+list.files()
 ```
 
 **Practice with Shortcuts:**
@@ -371,7 +565,7 @@ JUN	99.2	102.5	97.0	100.1
 
     -   **`Ctrl + Shift + M` / `Cmd + Shift + M` for `%>%` (the pipe operator).**
 
-#### **Refrences:** 
+#### **Refrences:**
 
 -   **R for Data Science:**
 
@@ -387,6 +581,6 @@ JUN	99.2	102.5	97.0	100.1
 
 -   **The Carpentries R for Genomics:**
 
-    -   **"Data Structures"** (May cover basic read/write).
+    -   **"Data Structures"** ( cover basic read/write).
 
     -   **"Dataframe manipulation with dplyr"** lesson.
