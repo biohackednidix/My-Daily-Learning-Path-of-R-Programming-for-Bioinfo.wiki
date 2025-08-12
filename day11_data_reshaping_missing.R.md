@@ -1,4 +1,4 @@
-## Day 8: Data Reshaping with `tidyr` & Handling Missing Data (Module 3)
+## Day 11: Data Reshaping with `tidyr` & Handling Missing Data (Module 3)
 
 ### Today's Goal: Become proficient in reshaping data with `tidyr` (pivot, separate, unite) and effectively handle missing data (`NA` values).
 
