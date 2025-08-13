@@ -244,12 +244,30 @@ Create a new R script in your `BIOINFO_R01_Course` project, named `module3_resha
 -   We'll use `gene_expression.tsv` and `patient_data.csv` from Day 7. Load them again:
 
 ```{r}
+#load the data
+# Make sure these files are in your RStudio Project directory
+library(tidyverse)
+patients_tbl <- read_csv("patient_data.csv")
+gene_expr_tbl <- read_tsv("gene_expression.tsv")
+print(patients_tbl)
+print(gene_expr_tbl)
 
 ```
 
 -   Create a small messy dataset for missing data practice:
 
 ```{r}
+messy_data_tbl <- tribble(
+  ~Sample, ~Gene1, ~Gene2, ~Gene3, ~ClinVar,
+  "S01",   100,     200,     NA,   "Mut_A",
+  "S02",    NA,     150,    300,  "WT",
+  "S03",    120,    NA,     250,  "Mut_B",
+  "S04",    80,     180,    NA,   NA,
+  "S05",    110,    220,    280,  "WT"
+)
+#you can also use data.frame(c()) to create table
+
+print(messy_data_tbl)
 
 ```
 
@@ -270,6 +288,16 @@ Create a new R script in your `BIOINFO_R01_Course` project, named `module3_resha
         -   Store the result in `gene_expr_long`. Print and inspect it.
 
 ```{r}
+gene_expr_long <- gene_expr_tbl %>% 
+  pivot_longer(cols = starts_with("sample"),
+               names_to ="SampleID",
+               values_to = "ExpressionValue"
+               )
+  
+  print(gene_expr_long)
+  
+
+
 
 ```
 
@@ -284,7 +312,11 @@ Create a new R script in your `BIOINFO_R01_Course` project, named `module3_resha
 -   Store the result in `gene_expr_wide_again`. Verify it matches your original `gene_expr_tbl`.
 
 ```{r}
-
+gene_expr_wide_again <- gene_expr_long %>% 
+  pivot_wider(names_from = SampleID,
+              values_from = ExpressionValue
+              )
+print(gene_expr_wide_again)
 ```
 
 **`separate()`:**
@@ -298,7 +330,16 @@ Create a new R script in your `BIOINFO_R01_Course` project, named `module3_resha
 -   Store the result in `gene_expr_separated`.
 
 ```{r}
+gene_expr_feature <- gene_expr_tbl %>% mutate(FeatureID = paste0(GeneID, "_Promoter"))
+#mutate() function adds a new column to the data frame.
+#paste0() is a function that concatenates (joins together) character strings without a separator. For each row, it takes the value from the GeneID column (e.g., "BRCA1") and attaches the string "_Promoter" to it, creating a new string like "BRCA1_Promoter".
+print(gene_expr_feature)
 
+#now lets separate it
+gene_expr_separated <- gene_expr_feature %>% separate(
+  FeatureID, into = c("GeneName", "FeatureType"), sep = "_"
+)
+print(gene_expr_separated)
 ```
 
 **`unite()`:**
@@ -310,7 +351,10 @@ Create a new R script in your `BIOINFO_R01_Course` project, named `module3_resha
 -   Store in `gene_expr_united`.
 
 ```{r}
-
+gene_expr_united <- gene_expr_separated %>% unite(
+  CombinedFeature, GeneName, FeatureType, sep = "_"
+)
+print(gene_expr_united)
 ```
 
 2.  **Handling Missing Data (using `messy_data_tbl`):**
@@ -334,7 +378,27 @@ Create a new R script in your `BIOINFO_R01_Course` project, named `module3_resha
     -   Use `drop_na()` to remove rows that have `NA` in `Gene2` OR `Gene3`. Store in `data_drop_na_gene2_gene3`.
 
 ```{r}
+#identify missing data
+print(messy_data_tbl)
+print(is.na(messy_data_tbl))   # (logical vector)
+print(anyNA(messy_data_tbl))
+print(colSums(is.na(messy_data_tbl)))
 
+#exclusion of missing data
+data_no_na_omit <- na.omit(messy_data_tbl)
+print(data_no_na_omit)
+
+data_drop_na_all <- drop_na(messy_data_tbl)
+print(data_drop_na_all)
+
+data_drop_na_gene1 <- messy_data_tbl %>% drop_na(Gene1)
+print(data_drop_na_gene1)
+
+data_drop_na_gene2_gene3 <- messy_data_tbl %>% drop_na(Gene2,Gene3
+)
+# | (OR) operator is not the correct way to specify columns in the drop_na() function. so don't write like this drop_na(Gene2 | Gene3)
+# The drop_na() function from tidyr expects a list of column names, separated by commas, to check for missing values.
+print(data_drop_na_gene2_gene3)
 ```
 
 **Basic Imputation (Illustrative - use with caution in real analysis):**
@@ -342,6 +406,62 @@ Create a new R script in your `BIOINFO_R01_Course` project, named `module3_resha
 -   Replace `NA`s in the `Gene1` column with the *mean* of the non-missing `Gene1` values. Store in `data_imputed_gene1`. (Remember `na.rm = TRUE` for `mean()`).
 
 -   Replace `NA`s in the `ClinVar` column with the string "Unknown". Store in `data_imputed_clinvar`. (Hint: use `replace_na()` from `tidyr` or `ifelse()`).
+
+-   `replace_na()` function from the `tidyr` package is used to replace missing values (`NA`) with a specified value. It's a clean and efficient alternative to using `ifelse()` for this task. 🧹
+
+```{r}
+print(messy_data_tbl)
+data_imputed_gene1 <- messy_data_tbl %>% mutate(Gene1 = ifelse(is.na(Gene1),mean(Gene1, na.rm = TRUE), Gene1))
+print(data_imputed_gene1)
+
+data_imputed_clinvar <- messy_data_tbl %>% replace_na(list(ClinVar ="Unknown"))
+print(data_imputed_clinvar)
+
+```
+
+#### **Tasks: Wrangling a Combined Dataset**
+
+1.  **Importing and Inspecting Data**
+
+    -   **Action**: Import `messy_patient_data.csv` using `read_csv()`. Store it in a tibble called `messy_data_tbl`.
+
+    -   **Action**: Use `str()` and `summary()` to inspect the data. Pay close attention to the `PatientID_Gender_Group` column's structure and the locations of `NA` values.
+
+2.  **Reshaping Expression Data with `pivot_longer()`**
+
+    -   **Action**: Take `messy_data_tbl` and pivot the gene columns (`GeneA`, `GeneB`, `GeneC`) into a long format.
+
+    -   **Action**: Name the new columns `Gene` (for the gene name) and `Expression` (for the expression value).
+
+    -   **Action**: Store the result in a new tibble called `long_expression_tbl`. This tibble should have columns for `PatientID_Gender_Group`, `Age`, `Gene`, and `Expression` (along with the other original columns).
+
+3.  **Parsing Complex Identifiers with `separate()`**
+
+    -   **Action**: Take `long_expression_tbl` and use `separate()` on the `PatientID_Gender_Group` column.
+
+    -   **Action**: Split it into three new columns: `PatientID`, `Gender`, and `TreatmentGroup`. The separator is the underscore (`_`).
+
+    -   **Action**: Store this cleaned tibble in a new variable called `cleaned_long_data`.
+
+4.  **Handling Missing Data and Summarization**
+
+    -   **Action**: Use `colSums(is.na(cleaned_long_data))` to get a count of missing values in each column of your new `cleaned_long_data` tibble.
+
+    -   **Action**: Use `mutate()` with `replace_na()` (from `tidyr`) to replace all `NA` values in the `ClinVar` column with the string "Not Reported".
+
+5.  **Combining and Exporting**
+
+    -   **Action**: Take `cleaned_long_data` and use the pipe (`%>%`) to perform the following chained operations:
+
+        1.  `filter()` for patients in the `Treated` group.
+
+        2.  `select()` the columns `PatientID`, `Age`, `Gene`, and `Expression`.
+
+        3.  `drop_na()` to remove any rows that still have a missing value.
+
+    -   **Action**: Store the final result in `treated_patients_filtered`.
+
+    -   **Action**: Export `treated_patients_filtered` to a new CSV file named **`treated_patients_cleaned.csv`** using `write_csv()`.
 
 ```{r}
 
