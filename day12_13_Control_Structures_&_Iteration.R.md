@@ -420,7 +420,7 @@ sample_types <- c("Control", "Treated", "Control", "Treated", "Control")
 
     -   **Chapter 15: Functions** (Covers `if`/`else` logic).
 
-    -   **Chapter 21: Iteration** (Covers loops, but importantly, transitions to `purrr` alternatives).
+    -   **Chapter 26: Iteration** (Covers loops, but importantly, transitions to `purrr` alternatives).
 
 -   **Advanced R by Hadley Wickham:**
 
