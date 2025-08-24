@@ -449,3 +449,8 @@ library(EnhancedVolcano)
     -   **"Data Visualization with ggplot2" Cheat Sheet.**
 
     -   <https://posit.co/wp-content/uploads/2022/10/data-visualization-1.pdf>
+
+***Dear Learner's , There is so many thing you have to learn so don't just depend on these notes , you must have to refer other references to excel in R ***
+***There is no shortcut to learn everything in one night, you have to go through the learning process so stay consistence and give your best***
+
+* And Next time i will try to add results also using quarto *
