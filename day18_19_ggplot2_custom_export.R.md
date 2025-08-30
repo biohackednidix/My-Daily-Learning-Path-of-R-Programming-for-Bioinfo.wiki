@@ -436,6 +436,7 @@ pathway_counts_data$Pathway <- factor(pathway_counts_data$Pathway,
     -   **"Data Visualization with ggplot2" Cheat Sheet.**
 
     -   <https://posit.co/wp-content/uploads/2022/10/data-visualization-1.pdf>
+    -   <https://www.kaggle.com/code/akhabash/cheatsheet-70-ggplot-charts>
 
 **Advice on Using References:**
 
