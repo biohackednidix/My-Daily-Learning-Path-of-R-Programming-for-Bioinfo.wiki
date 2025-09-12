@@ -1,12 +1,12 @@
-## Day 13: Statistical Analysis & Hypothesis Testing Fundamentals (Module 6) 
+## Day 13: Statistical Analysis & Hypothesis Testing Fundamentals (Module 6)
 
 ### Today's Goal: Review basic statistics, understand the principles of hypothesis testing (including multiple testing correction), and apply common parametric tests (t-tests, intro to ANOVA) in R.
 
 Today, we lay the statistical groundwork. We'll refresh our understanding of descriptive statistics, delve into the critical concepts of hypothesis testing (p-values, type I/II errors), and introduce why **multiple testing correction** is absolutely vital in bioinformatics. Then, we'll apply common parametric tests like t-tests and an introduction to ANOVA in R.
 
-### **Focus: Basic Statistics, Hypothesis Testing, & Parametric Tests** 
+### **Focus: Basic Statistics, Hypothesis Testing, & Parametric Tests**
 
-#### **1. Review of Basic Statistics** 
+#### **1. Review of Basic Statistics**
 
 Before we test hypotheses, let's quickly review how we describe data.
 
@@ -55,7 +55,7 @@ summary(gene_expression) # Provides min, Q1, median, mean, Q3, max
 
     -   **Central Limit Theorem (CLT):** Even if the population distribution is not normal, the *sampling distribution of the mean* will tend to be normal as the sample size increases. This is why statistical tests often work even on non-normal data if sample sizes are large enough.
 
-### **2. Hypothesis Testing Fundamentals** 
+### **2. Hypothesis Testing Fundamentals**
 
 This is the framework for making data-driven decisions.
 
@@ -109,7 +109,7 @@ This is the framework for making data-driven decisions.
 
     -   **Key takeaway:** Always use adjusted p-values (FDR) when performing many tests!
 
-### **3. Parametric Tests** 
+### **3. Parametric Tests**
 
 Parametric tests assume your data comes from a specific distribution (often normal) and usually involve parameters (like mean, variance).
 
@@ -161,7 +161,7 @@ Parametric tests assume your data comes from a specific distribution (often norm
 
     -   **Assumptions:** Same as t-test for independence, normality of residuals, and homoscedasticity (equal variance across all groups).
 
-### **Practice Mode/Self-Study Focus** 
+### **Practice Mode/Self-Study Focus**
 
 Create a new R script in your `BIOINFO_R01_Course` project, named `module6_stats_fundamentals.R`. Load `tidyverse` for `dplyr` functionality.
 
@@ -203,7 +203,36 @@ print(patient_data_stats)
 
     -   Use `dplyr::group_by()` and `summarise()` to calculate the `mean`, `median`, and `sd` of `GeneY_Expression` for *each* `TreatmentGroup`.
 
-2.  **Hypothesis Testing Fundamentals:**
+```{r}
+summary(patient_data_stats)
+mean_geneX <- mean(patient_data_stats$GeneX_Expression)
+print(paste("Mean GeneX Expression:", mean_geneX))
+
+median_geneX <- median(patient_data_stats$GeneX_Expression)
+print(paste("Median GeneX Expression:", median_geneX))
+
+sd_geneX <- sd(patient_data_stats$GeneX_Expression)
+print(paste("SD GeneX Expression:", sd_geneX))
+
+iqr_geneX <- IQR(patient_data_stats$GeneX_Expression)
+print(paste("IQR GeneX Expression:", iqr_geneX))
+
+print("Summary of GeneX Expression:")
+summary(patient_data_stats$GeneX_Expression)
+
+
+Treatment_summary <- patient_data_stats %>% 
+  group_by(TreatmentGroup) %>% 
+  summarise(
+    mean_geneY = mean(GeneY_Expression),
+    median_geneY = median(GeneY_Expression),
+    sd_geneY = sd(GeneY_Expression),
+    .groups = "drop" # Drops the grouping from the final tibble
+  )
+print(Treatment_summary)
+```
+
+1.  **Hypothesis Testing Fundamentals:**
 
     -   **P-value interpretation:** If a t-test gives a p-value of 0.002, what does that mean in the context of the null hypothesis? If it's 0.2, what does it mean? Write your interpretation as comments in your script.
 
@@ -217,7 +246,69 @@ print(patient_data_stats)
 
         -   Comment on the difference in the number of significant findings between Bonferroni and FDR, and why FDR is preferred in omics.
 
-3.  **Parametric Tests:**
+```{r}
+# --- Hypothesis Testing Fundamentals ---
+
+# P-value Interpretation:
+# A p-value is the probability of observing our data (or more extreme data)
+# if the null hypothesis were true.
+
+# Scenario 1: p-value = 0.002
+# Interpretation: This is a very low p-value (< 0.05).
+# It means that it's highly unlikely we would see this data if the null hypothesis
+# were true. Therefore, we reject the null hypothesis and conclude that the
+# result is statistically significant.
+
+# Scenario 2: p-value = 0.2
+# Interpretation: This is a high p-value (> 0.05).
+# It means our data is quite likely under the null hypothesis.
+# We fail to reject the null hypothesis and conclude that the result
+# is not statistically significant.
+
+
+
+# --- Multiple Testing Correction ---
+
+# A vector of 10 hypothetical raw p-values
+raw_p_values <- c(0.001, 0.02, 0.04, 0.055, 0.1, 0.008, 0.03, 0.0001, 0.2, 0.015)
+
+
+# --- Bonferroni Correction ---
+# This method is very strict. It multiplies each p-value by the number of tests.
+bonferroni_adjusted_p <- p.adjust(raw_p_values, method = "bonferroni")
+print("Bonferroni Adjusted p-values:")
+print(bonferroni_adjusted_p)
+
+# Count how many are significant at alpha = 0.05
+bonferroni_significant <- sum(bonferroni_adjusted_p < 0.05)
+print(paste("Number significant with Bonferroni:", bonferroni_significant))
+# Expected result: Fewer or no significant findings.
+
+# --- Benjamini-Hochberg (FDR) Correction ---
+# This method is less stringent than Bonferroni and is standard for omics data.
+fdr_adjusted_p <- p.adjust(raw_p_values, method = "fdr")
+print("FDR Adjusted p-values:")
+print(fdr_adjusted_p)
+
+# Count how many are significant at FDR < 0.05
+fdr_significant <- sum(fdr_adjusted_p < 0.05)
+print(paste("Number significant with FDR:", fdr_significant))
+# Expected result: More significant findings than Bonferroni.
+
+# --- Commentary ---
+# The number of significant findings is much higher with FDR than with Bonferroni.
+# Bonferroni is very conservative and assumes each test is independent, which is
+# often not true in biological data (e.g., genes in the same pathway). It drastically
+# reduces Type I errors (false positives) at the cost of increasing Type II errors
+# (false negatives).
+#
+# FDR (False Discovery Rate) is preferred in bioinformatics because it controls
+# the expected proportion of false positives among all discoveries. This provides
+# more statistical power to find true signals without letting the number of
+# false positives get out of hand, which is ideal when performing thousands of tests.
+```
+
+1.  **Parametric Tests:**
 
     -   **Independent Two-sample t-test:**
 
@@ -228,6 +319,18 @@ print(patient_data_stats)
 ```{r}
 control_expr <- patient_data_stats %>% filter(TreatmentGroup == "Control") %>% pull(GeneX_Expression)
 treatedA_expr <- patient_data_stats %>% filter(TreatmentGroup == "TreatedA") %>% pull(GeneX_Expression)
+print(control_expr)
+print(treatedA_expr)
+
+t.test(control_expr, treatedA_expr)
+
+#alternative method
+t.test(GeneX_Expression ~ TreatmentGroup, data = filter(patient_data_stats, TreatmentGroup %in% c("Control","TreatedA")))
+#GeneX_Expression is the response variable (the continuous data you want to test).
+#~ (the tilde) means "is a function of."
+#TreatmentGroup is the grouping variable (the categorical variable defining your two groups)
+#filter(patient_data_stats, ...) uses the dplyr filter function to create a new, temporary data frame.
+#TreatmentGroup %in% c("Control", "TreatedA") is the filtering condition. It keeps only the rows from patient_data_stats where the TreatmentGroup is either "Control" or "TreatedA"
 ```
 
 -   Perform the t-test: `t.test(control_expr, treatedA_expr)`.
@@ -274,15 +377,15 @@ treatedA_expr <- patient_data_stats %>% filter(TreatmentGroup == "TreatedA") %>%
 
     -   **Specific Sections for Day 13:**
 
-        -   **Chapter 2: Descriptive Statistics:** For measures of central tendency, dispersion, and understanding basic data summaries.
+        -   **Descriptive Statistics:** For measures of central tendency, dispersion, and understanding basic data summaries.
 
-        -   **Chapter 3: Randomness and Probability:** For a deeper dive into probability distributions (Normal, Binomial, Poisson) and the concepts of random variables. (While it doesn't have a dedicated "Negative Binomial" intro, understanding the other distributions is foundational).
+        -   **Randomness and Probability:** For a deeper dive into probability distributions (Normal, Binomial, Poisson) and the concepts of random variables. (While it doesn't have a dedicated "Negative Binomial" intro, understanding the other distributions is foundational).
 
-        -   **Chapter 4: The Central Limit Theorem and Confidence Intervals:** Covers the CLT and its implications for sampling distributions.
+        -   **The Central Limit Theorem and Confidence Intervals:** Covers the CLT and its implications for sampling distributions.
 
-        -   **Chapter 5: Hypothesis Testing:** This is your **primary chapter** for understanding null/alternative hypotheses, p-values, Type I/II errors, and power.
+        -   **Hypothesis Testing:** This is your **primary chapter** for understanding null/alternative hypotheses, p-values, Type I/II errors, and power.
 
-        -   **Chapter 6: Multiple Testing:** **Crucial!** This chapter directly addresses the problem of multiple comparisons and explains methods like Bonferroni and False Discovery Rate (Benjamini-Hochberg).
+        -   **Multiple Testing:** **Crucial!** This chapter directly addresses the problem of multiple comparisons and explains methods like Bonferroni and False Discovery Rate (Benjamini-Hochberg).
 
 ### **Additional Resources (for R Implementation and General Understanding):**
 
