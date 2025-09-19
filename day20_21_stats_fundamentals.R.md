@@ -1,4 +1,4 @@
-## Day 13: Statistical Analysis & Hypothesis Testing Fundamentals (Module 6)
+## Day 20/21: Statistical Analysis & Hypothesis Testing Fundamentals (Module 6)
 
 ### Today's Goal: Review basic statistics, understand the principles of hypothesis testing (including multiple testing correction), and apply common parametric tests (t-tests, intro to ANOVA) in R.
 
